@@ -1,62 +1,48 @@
-
 name: Build APK
 
-
 on:
-
   push:
-
-    branches:
-
-      - main
-
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
-
-
     steps:
-
       - name: Checkout source
-
         uses: actions/checkout@v4
 
-
       - name: Set up JDK 17
-
         uses: actions/setup-java@v4
-
         with:
-
           distribution: temurin
-
           java-version: 17
 
-
       - name: Setup Android SDK
-
         uses: android-actions/setup-android@v3
-
+        with:
+          packages: ''
 
       - name: Setup Gradle
-
         uses: gradle/actions/setup-gradle@v4
 
-
       - name: Build Debug APK
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --console=plain --stacktrace > build.log 2>&1
+          else
+            gradle assembleDebug --console=plain --stacktrace > build.log 2>&1
+          fi
 
-        run: gradle assembleDebug --stacktrace
-
+      - name: Show the real errors
+        if: failure()
+        run: |
+          grep -n -E "^e: |error:|AAPT|What went wrong|Execution failed|not found|No resource" -A4 build.log | head -80
 
       - name: Upload APK
-
+        if: success()
         uses: actions/upload-artifact@v4
-
         with:
-
           name: app-debug-apk
-
           path: app/build/outputs/apk/debug/app-debug.apk
