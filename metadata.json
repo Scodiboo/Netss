@@ -1,0 +1,6 @@
+{
+  "name": "NetStress",
+  "description": "Private LAN diagnostics, latency/bufferbloat analysis, throughput ramp, flood testing, and device self-stress for owned networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

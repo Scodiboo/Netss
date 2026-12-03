@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetStress</string>
+    <string name="app_tagline">Private LAN diagnostics &amp; stress lab</string>
+
+    <string name="nav_scan">Scan</string>
+    <string name="nav_router">Router</string>
+    <string name="nav_self_stress">Self-Test</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="ownership_dialog_title">Authorized Network Confirmation</string>
+    <string name="ownership_dialog_message">Only test devices and networks you own or are authorized to test. Continue?</string>
+    <string name="ownership_dialog_confirm">I Own / Am Authorized</string>
+    <string name="ownership_dialog_cancel">Cancel</string>
+
+    <string name="flood_warning_title">High Traffic Warning</string>
+    <string name="flood_warning_message">Flood tests send back-to-back packets or simultaneous connections with minimal delay. This generates high traffic on your LAN and may saturate Wi-Fi airtime or router state tables. Continue?</string>
+    <string name="flood_warning_confirm">Start Stress Test</string>
+
+    <string name="action_stop_test">STOP TEST</string>
+    <string name="service_channel_name">Active Network &amp; Stress Tests</string>
+    <string name="service_channel_desc">Shows elapsed time, countdown, and a quick Stop button while a NetStress test is running.</string>
+    <string name="service_action_stop">Stop</string>
+
+    <string name="scan_title">LAN Discovery</string>
+    <string name="scan_action">Scan LAN</string>
+    <string name="scan_scanning">Sweeping Subnet…</string>
+    <string name="scan_add_manual">Add Private IP</string>
+
+    <string name="router_title">Router Lab</string>
+    <string name="self_stress_title">Device Self-Stress</string>
+    <string name="history_title">Test History</string>
+    <string name="settings_title">Safety &amp; Settings</string>
+</resources>
